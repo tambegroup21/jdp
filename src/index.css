@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --surface-white: #ffffff;
+  --surface-silver: #f5f5f7;
+  --surface-elevated: #fbfbfd;
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #6e6e73;
+  --ink-tertiary: #86868b;
+  --champagne: #c5a572;
+  --champagne-ink: #84693d;
+  --rule-hairline: rgba(29, 29, 31, 0.1);
+  --rule-strong: rgba(29, 29, 31, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  margin: 0;
+}
+
+section[id] {
+  scroll-margin-top: 60px;
+}
+
+/* Crisp Minimalist Display & Body Type System */
+.font-display-mr {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-feature-settings: "kern" 1;
+}
+
+.font-display-en {
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  letter-spacing: -0.032em;
+}
+
+.font-body {
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+/* Minimal Architectural Surface Swatches */
+.swatch-plaster-ivory {
+  background:
+    radial-gradient(120% 90% at 24% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 245, 247, 0.5) 55%, rgba(226, 223, 217, 0.65) 100%),
+    linear-gradient(135deg, #ffffff 0%, #f5f5f7 55%, #eae8e3 100%);
+}
+
+.swatch-plaster-bronze {
+  background:
+    radial-gradient(110% 80% at 72% 24%, rgba(197, 165, 114, 0.48) 0%, rgba(132, 105, 61, 0.16) 55%, transparent 100%),
+    linear-gradient(145deg, #dfd4c2 0%, #c5a572 58%, #ab8a56 100%);
+}
+
+.swatch-plaster-sand {
+  background:
+    radial-gradient(100% 90% at 32% 72%, rgba(255, 255, 255, 0.72) 0%, rgba(232, 226, 216, 0.45) 55%, rgba(197, 165, 114, 0.3) 100%),
+    linear-gradient(125deg, #f2efe9 0%, #e5dfd5 62%, #d5c9b6 100%);
+}
+
+.swatch-graphite-glass {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(45, 45, 48, 0.25) 48%, rgba(29, 29, 31, 0.85) 100%),
+    linear-gradient(160deg, #424245 0%, #2c2c2e 55%, #1d1d1f 100%);
+}
+
+/* Raw Primer Surface Preview (for Before/After Comparison Slider) */
+.raw-primer-surface {
+  background:
+    radial-gradient(85% 75% at 22% 30%, rgba(208, 206, 202, 0.52) 0%, transparent 64%),
+    radial-gradient(70% 60% at 76% 74%, rgba(132, 130, 126, 0.4) 0%, transparent 62%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 5px
+    ),
+    linear-gradient(160deg, #b8b6b2 0%, #9b9994 55%, #7e7c77 100%);
+}
+
+/* Ultra-clean Minimal Form Inputs */
+.minimal-input {
+  width: 100%;
+  background-color: var(--surface-white);
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  border-radius: 12px;
+  padding: 0.82rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.minimal-input::placeholder {
+  color: var(--ink-tertiary);
+}
+
+.minimal-input:focus {
+  outline: none;
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(197, 165, 114, 0.28);
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--champagne-ink);
+  outline-offset: 2px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-silver);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 29, 31, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 29, 31, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
